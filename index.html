@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estúdio SÃO · arquitetura</title>
+<meta name="description" content="Estúdio SÃO — arquitetura plural, contemporânea e inteligente. Maceió, Brasil. Obras entregues, mostras e imprensa.">
+<meta name="theme-color" content="#14110F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14110F;
+    --ink-2:#1E1A17;
+    --bone:#F2ECE3;
+    --bone-2:#E7DED2;
+    --muted:#9A8F83;
+    --line:rgba(242,236,227,.14);
+    --sao:#EE6A2F;          /* laranja da marca */
+    --terra:#C48771;
+    --oliva:#6F6B3B;
+    --madeira:#8B5D3D;
+    --concreto:#B9B3AC;
+    --r:22px;
+    --ease:cubic-bezier(.2,.7,.1,1);
+    --serif:"Instrument Serif", Georgia, serif;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --sans:"Inter Tight", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);color:var(--bone);font-family:var(--sans);
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    min-height:100svh;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%}
+
+  /* Fundo ambiente no desktop */
+  .ambient{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .ambient::before{
+    content:"";position:absolute;inset:-20%;
+    background:
+      radial-gradient(40% 35% at 20% 15%, rgba(238,106,47,.16), transparent 70%),
+      radial-gradient(35% 40% at 85% 70%, rgba(196,135,113,.14), transparent 70%),
+      radial-gradient(30% 30% at 50% 100%, rgba(111,107,59,.16), transparent 70%);
+    filter:blur(20px);
+  }
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .page{width:100%;max-width:480px;margin:0 auto;padding:12px 12px 40px}
+
+  /* Placeholder de foto: gradiente quente + arco, aparece enquanto não há imagem */
+  .ph{position:relative;background-color:var(--c1,#6b4a36);
+    background-image:var(--img,none), linear-gradient(160deg,var(--c1,#6b4a36) 0%,var(--c2,#2a1f19) 100%);
+    background-size:cover;background-position:center;overflow:hidden}
+  .ph-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph[data-empty]::before{content:"";position:absolute;left:50%;bottom:-8%;width:46%;aspect-ratio:1/1.55;
+    transform:translateX(-50%);border-radius:999px 999px 0 0;
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .ph[data-empty]::after{content:"";position:absolute;left:0;right:0;bottom:22%;height:1px;background:rgba(255,255,255,.12)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;border-radius:var(--r);overflow:hidden;height:min(78svh,640px);min-height:520px;isolation:isolate}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+  .hero .slide.on{opacity:1}
+  .hero .slide .ph{position:absolute;inset:0;transform:scale(1.08)}
+  .hero .slide.on .ph{animation:kb 9s linear forwards}
+  @keyframes kb{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(20,17,15,.55) 0%,rgba(20,17,15,0) 28%,rgba(20,17,15,0) 45%,rgba(20,17,15,.9) 100%)}
+  .hero-top{position:absolute;z-index:2;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px}
+  /* Liquid glass: vidro fosco + brilho na borda superior + reflexo interno */
+  .glass{padding:6px 18px 6px 6px;border-radius:999px;isolation:isolate;
+    background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.14) 100%);
+    backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
+    border:1px solid rgba(255,255,255,.24);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),
+               inset 0 0 18px rgba(255,255,255,.06),0 10px 30px -12px rgba(0,0,0,.45)}
+  .glass::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:-1;
+    background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.22),transparent 55%)}
+  .hero-top .logo{width:44px;height:44px;font-size:14px;box-shadow:0 2px 10px rgba(238,106,47,.35)}
+  .brand{margin-left:auto;text-align:right;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);white-space:nowrap;
+    text-shadow:0 1px 8px rgba(0,0,0,.25)}
+  .brand i{font-style:normal;opacity:.5;margin:0 4px}
+  @media (max-width:360px){.brand{font-size:10.5px;letter-spacing:.12em}}
+  .logo{width:52px;height:52px;border-radius:50%;background:var(--sao);color:var(--ink);display:grid;place-items:center;
+    font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+    background:rgba(20,17,15,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(242,236,227,.18);font-size:12px;font-weight:500;letter-spacing:.02em}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--sao);box-shadow:0 0 0 4px rgba(238,106,47,.2)}
+  .hero-body{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,236,227,.7)}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(64px,22vw,96px);line-height:.85;letter-spacing:-.045em;margin:10px 0 6px}
+  .hero .tag{font-family:var(--serif);font-size:24px;line-height:1.1;font-style:italic;color:var(--bone)}
+  .hero-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:12px}
+  .caption{font-size:12px;color:rgba(242,236,227,.75);line-height:1.35}
+  .caption b{display:block;color:var(--bone);font-weight:600;font-size:13px}
+  .hero{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .hero-ctrl{display:flex;align-items:center;gap:6px;flex:none}
+  .glass-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--bone);
+    background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+    backdrop-filter:blur(12px) saturate(170%);-webkit-backdrop-filter:blur(12px) saturate(170%);
+    border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .3s var(--ease),background .3s}
+  .glass-btn:hover{background:rgba(255,255,255,.28)}
+  .glass-btn:active{transform:scale(.92)}
+  .hnav{position:absolute;z-index:3;top:50%;width:40px;height:40px;margin-top:-20px}
+  .hnav.prev{left:14px}
+  .hnav.next{right:14px}
+  .hnav:active{transform:scale(.92)}
+  .bars{display:flex;gap:4px}
+  .bars button{padding:12px 0;cursor:pointer}
+  .bars i{display:block;width:18px;height:2px;background:rgba(242,236,227,.25);border-radius:2px;overflow:hidden;position:relative;transition:background .3s}
+  .bars button:hover i{background:rgba(242,236,227,.5)}
+  .bars .on i::after{content:"";position:absolute;inset:0;background:var(--bone);transform-origin:left;animation:fill 6s linear forwards}
+  @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* ---------- SELOS ---------- */
+  .seals{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 4px 4px}
+  .seals::-webkit-scrollbar{display:none}
+  .seal{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:rgba(242,236,227,.82);white-space:nowrap}
+  .seal em{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--bone)}
+
+  /* ---------- BLOCOS ---------- */
+  .block{margin-top:12px;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:12px}
+  .head h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.01em}
+  .head h2 i{color:var(--sao)}
+  .head span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  /* Links principais */
+  .links{display:grid;gap:8px;margin-top:12px}
+  .link{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);
+    background:var(--ink-2);transition:transform .4s var(--ease),background .3s,border-color .3s}
+  .link:hover{background:#26201C;border-color:rgba(242,236,227,.26)}
+  .link:active{transform:scale(.985)}
+  .link .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(242,236,227,.06)}
+  .link .ic svg{width:18px;height:18px}
+  .link b{display:block;font-weight:600;font-size:15px}
+  .link small{display:block;color:var(--muted);font-size:12.5px}
+  .link .go{margin-left:auto;opacity:.5;transition:transform .4s var(--ease),opacity .3s}
+  .link:hover .go{transform:translateX(3px);opacity:1}
+  .link.primary{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+  .link.primary small{color:#6b625a}
+  .link.primary .ic{background:var(--ink);color:var(--bone)}
+  .link.primary:hover{background:#fff}
+
+  /* ---------- OBRAS (carrossel) ---------- */
+  .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px}
+  .rail::-webkit-scrollbar{display:none}
+  @media (pointer:fine){ .rail{cursor:grab} }
+  .rail.dragging{scroll-snap-type:none;cursor:grabbing}
+  .rail.dragging .card{pointer-events:none}
+  .rail img,.rail .ph{-webkit-user-drag:none;user-select:none}
+  .head{align-items:center}
+  .rail-nav{display:flex;align-items:center;gap:6px}
+  #obrasCount{font-size:11px;letter-spacing:.16em;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}
+  .rnav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);
+    transition:background .3s,opacity .3s,transform .3s var(--ease)}
+  .rnav:hover:not(:disabled){background:rgba(242,236,227,.08)}
+  .rnav:active:not(:disabled){transform:scale(.92)}
+  .rnav:disabled{opacity:.3;cursor:default}
+  .card{flex:none;width:72%;scroll-snap-align:start;text-align:left}
+  .card .ph{aspect-ratio:4/5;border-radius:16px;transition:transform .6s var(--ease)}
+  .card:hover .ph{transform:scale(.98)}
+  .card .num{position:absolute;top:12px;left:12px;z-index:1;font-family:var(--serif);font-size:15px;font-style:italic;
+    background:rgba(20,17,15,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:3px 10px;border-radius:999px}
+  .card .open{position:absolute;bottom:12px;right:12px;z-index:1;width:36px;height:36px;border-radius:50%;
+    background:var(--bone);color:var(--ink);display:grid;place-items:center}
+  .card h3{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.02em;margin-top:12px;line-height:1.15}
+  .card p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  /* Índice de obras */
+  .index{margin-top:18px;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
+  .row .n{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16px}
+  .row b{font-weight:600;font-size:14.5px;display:block}
+  .row small{font-size:12px;color:var(--muted)}
+  .row .y{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row:hover b{color:var(--sao)}
+
+  /* Imprensa */
+  .press{display:grid;gap:10px}
+  .press article{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px;border-radius:16px;background:rgba(242,236,227,.04)}
+  .press .mark{font-family:var(--serif);font-size:26px;line-height:1;color:var(--sao);width:44px;text-align:center}
+  .press b{display:block;font-size:14.5px;font-weight:600}
+  .press p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  /* Estúdio */
+  .manifesto{font-family:var(--serif);font-size:27px;line-height:1.12;letter-spacing:-.005em}
+  .manifesto em{color:var(--terra)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line)}
+  .facts div{padding:14px 0 0}
+  .facts div+div{padding-left:14px;border-left:1px solid var(--line)}
+  .facts b{display:block;font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.03em}
+  .facts small{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
+
+  /* Processo */
+  .steps{counter-reset:s;display:grid;gap:0}
+  .steps li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+  .steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-style:italic;color:var(--sao);font-size:16px}
+  .steps b{font-weight:600;font-size:14.5px}
+  .steps p{font-size:12.5px;color:var(--muted)}
+
+  /* Rodapé */
+  footer{text-align:center;padding:36px 10px 10px}
+  footer .logo{margin:0 auto 14px;width:64px;height:64px;font-size:21px}
+  footer nav{display:flex;justify-content:center;gap:18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,236,227,.75);margin:14px 0}
+  footer nav a:hover{color:var(--sao)}
+  footer p{font-size:11.5px;color:var(--muted)}
+
+  /* Revelação no scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- VISUALIZADOR (stories) ---------- */
+  .viewer{position:fixed;inset:0;z-index:100;background:#000;display:none;touch-action:pan-y}
+  .viewer.open{display:block;animation:vin .45s var(--ease)}
+  @keyframes vin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .v-stage{position:absolute;inset:0;max-width:480px;margin:0 auto}
+  .v-stage .ph{position:absolute;inset:0;transition:opacity .5s}
+  .v-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 22%,transparent 55%,rgba(0,0,0,.85) 100%)}
+  .v-bars{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px}
+  .v-bars i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+  .v-bars i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:left}
+  .v-top{position:absolute;z-index:3;top:calc(26px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px}
+  .v-top .logo{width:34px;height:34px;font-size:11px}
+  .v-top b{font-size:13.5px;font-weight:600;display:block}
+  .v-top small{font-size:11.5px;color:rgba(255,255,255,.7)}
+  .v-close{margin-left:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.3)}
+  .v-tap{position:absolute;z-index:2;top:0;bottom:0;width:35%}
+  .v-tap.prev{left:0}.v-tap.next{right:0;width:65%}
+  .v-info{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
+  .v-info .eyebrow{color:rgba(255,255,255,.7)}
+  .v-info h3{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.04em;line-height:.95;margin:8px 0}
+  .v-info p{font-family:var(--serif);font-size:19px;line-height:1.25;color:rgba(255,255,255,.9)}
+  .v-info dl{display:flex;gap:18px;margin-top:14px;font-size:11.5px}
+  .v-info dt{color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.14em;font-size:10px}
+  .v-info dd{font-weight:600}
+
+  @media (min-width:700px){
+    .page{padding-top:32px}
+    .card{width:62%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="page">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Estúdio SÃO">
+    <div id="heroSlides"></div>
+    <button class="hnav prev glass-btn" id="heroPrev" type="button" aria-label="Foto anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="hnav next glass-btn" id="heroNext" type="button" aria-label="Próxima foto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="hero-top glass">
+      <div class="logo" aria-hidden="true">SÃO</div>
+      <span class="brand">Estúdio SÃO <i>|</i> Arquitetura</span>
+    </div>
+    <div class="hero-body">
+      <div class="eyebrow">Maceió · Brasil</div>
+      <h1>SÃO</h1>
+      <p class="tag">Plural, contemporâneo<br>e inteligente.</p>
+      <div class="hero-meta">
+        <div class="caption" id="heroCaption"></div>
+        <div class="hero-ctrl">
+          <div class="bars" id="heroBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="seals reveal">
+    <span class="seal"><em>Elenco</em> Casacor PE 2026</span>
+    <span class="seal"><em>Destaque</em> Forbes Life Design</span>
+    <span class="seal"><em>1º lugar</em> Kaza Top 100 · Nova Geração</span>
+  </div>
+
+  <!-- LINKS ESSENCIAIS -->
+  <nav class="links" aria-label="Links principais">
+    <a class="link primary reveal" href="#obras">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/></svg></span>
+      <span><b>Obras entregues</b><small>Nossos projetos, do traço à chave</small></span>
+      <svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="link reveal" type="button" data-open="trabalho-de-casa">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V9a6 6 0 0 1 12 0v11"/></svg></span>
+      <span><b>Trabalho de Casa</b><small>Nosso ambiente na Casacor PE 2026</small></span>
+      <svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <a class="link reveal" href="https://wa.me/5582996353735?text=Ol%C3%A1%2C%20Est%C3%BAdio%20S%C3%83O!%20Vim%20pelo%20link%20da%20bio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+      <span><b>Conversar com o estúdio</b><small>Para novos projetos e parcerias</small></span>
+      <svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+
+  <!-- OBRAS -->
+  <section class="block reveal" id="obras">
+    <div class="head"><h2>Obras <i>entregues</i></h2>
+      <div class="rail-nav">
+        <span id="obrasCount"></span>
+        <button class="rnav" id="railPrev" type="button" aria-label="Obra anterior"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="rnav" id="railNext" type="button" aria-label="Próxima obra"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="index" id="index"></div>
+  </section>
+
+  <!-- IMPRENSA -->
+  <section class="block reveal">
+    <div class="head"><h2>Na <i>mídia</i></h2><span>Reconhecimento</span></div>
+    <div class="press">
+      <article><span class="mark">F</span><div><b>Forbes Life Design</b><p>Entre os escritórios que descentralizam o design e desenham uma nova rota para a arquitetura brasileira.</p></div></article>
+      <article><span class="mark">1º</span><div><b>Prêmio Kaza Top 100 · Nova Geração</b><p>Primeiro lugar na categoria, pela Revista Kaza.</p></div></article>
+      <article><span class="mark">C</span><div><b>Casacor Pernambuco 2026</b><p>Estreia no elenco com o ambiente “Trabalho de Casa”.</p></div></article>
+    </div>
+  </section>
+
+  <!-- ESTÚDIO -->
+  <section class="block reveal">
+    <div class="head"><h2>O <i>estúdio</i></h2><span>Maceió · AL</span></div>
+    <p class="manifesto">Nossas escolhas dizem muito sobre <em>memória</em>: uma atmosfera contemporânea, atravessada pela história do design.</p>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="block reveal">
+    <div class="head"><h2>Como <i>trabalhamos</i></h2></div>
+    <ol class="steps">
+      <li><div><b>Escuta</b><p>Entendemos a rotina, os afetos e o lugar.</p></div></li>
+      <li><div><b>Conceito</b><p>Estudo, materialidade e atmosfera do projeto.</p></div></li>
+      <li><div><b>Detalhamento</b><p>Executivo, marcenaria e curadoria de peças.</p></div></li>
+      <li><div><b>Obra &amp; entrega</b><p>Acompanhamento até a chave na mão.</p></div></li>
+    </ol>
+  </section>
+
+  <footer class="reveal">
+    <div class="logo" aria-hidden="true">SÃO</div>
+    <p class="caption"><b>Estúdio SÃO | arquitetura</b>Maceió · Brasil</p>
+    <nav>
+      <a href="https://www.instagram.com/saoestudio/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5582996353735" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#obras">Obras</a>
+    </nav>
+    <p>© 2026 Estúdio SÃO</p>
+  </footer>
+</main>
+
+<!-- VISUALIZADOR -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Galeria da obra">
+  <div class="v-stage" id="vStage">
+    <div class="v-bars" id="vBars"></div>
+    <div class="v-top">
+      <div class="logo" aria-hidden="true">SÃO</div>
+      <div><b id="vTitle"></b><small id="vCount"></small></div>
+      <button class="v-close" id="vClose" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <button class="v-tap prev" id="vPrev" aria-label="Foto anterior"></button>
+    <button class="v-tap next" id="vNext" aria-label="Próxima foto"></button>
+    <div class="v-info">
+      <div class="eyebrow" id="vType"></div>
+      <h3 id="vName"></h3>
+      <p id="vCaption"></p>
+      <dl id="vMeta"></dl>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONTEÚDO — edite aqui.
+   Coloque as fotos na pasta /obras e preencha "img".
+   Sem foto, a página mostra um placeholder nas cores da obra.
+   ============================================================ */
+const OBRAS = [
+  { id:"trabalho-de-casa", nome:"Trabalho de Casa", tipo:"Casacor PE 2026", ano:2026, local:"Recife, PE", credito:"Foto: @walter_dias_",
+    cores:["#C48771","#4A3A2C"],
+    texto:"Nosso ambiente na Casacor Pernambuco 2026: a casa como lugar de ofício.",
+    fotos:[
+      {img:"obras/casa-2.jpg", legenda:"Uma casa organizada em torno dos ofícios do dia a dia."},
+      {img:"obras/curadoria-capa.jpg", video:"obras/curadoria.mp4", legenda:"Uma curadoria que reúne nomes importantes do mobiliário brasileiro, peças de diferentes épocas e desenhos exclusivos do São."},
+      {img:"obras/casa-3.jpg", legenda:"Estante curva em madeira, do piso ao teto."}
+    ]},
+  { id:"o-costurar", nome:"O Costurar", tipo:"Trabalho de Casa · Casacor PE", ano:2026, local:"Recife, PE", credito:"Foto: @walter_dias_",
+    cores:["#B98A5C","#3A2A1D"],
+    texto:"Moldes de papel, linhas e a máquina de costura como memória da casa.",
+    fotos:[
+      {img:"obras/costurar-1.jpg", legenda:"Painel de moldes em papel sobre a bancada iluminada."},
+      {img:"obras/costurar-3.jpg", legenda:"A mesa de trabalho no centro do ambiente."},
+      {img:"obras/costurar-2.jpg", legenda:"Novelos, carretéis e utensílios de ofício."}
+    ]},
+  { id:"o-cozinhar", nome:"O Cozinhar", tipo:"Trabalho de Casa · Casacor PE", ano:2026, local:"Recife, PE", credito:"Foto: @walter_dias_",
+    cores:["#6F5440","#16120F"],
+    texto:"Ripado escuro, bancada contínua e luz linear embutida.",
+    fotos:[
+      {img:"obras/cozinhar-1.jpg", legenda:"Bancada contínua e prateleira com luz linear."},
+      {img:"obras/cozinhar-2.jpg", legenda:"Cerâmicas, tábuas e flores secas compõem a cena."},
+      {img:"obras/cozinhar-3.jpg", legenda:"Marcenaria em madeira com puxadores embutidos."},
+      {img:"obras/cozinhar-4.jpg", legenda:"A cozinha se abre para a estante da biblioteca."}
+    ]},
+  { id:"apto-bossa", nome:"Apto Bossa", tipo:"Residencial · Estar e jantar", ano:2026, local:"Maceió, AL",
+    cores:["#A9774F","#2E2119"],
+    texto:"Estar e jantar em madeira, cerâmica e luz baixa.",
+    fotos:[{img:"obras/jantar-capa.jpg", video:"obras/jantar.mp4", legenda:"Apto Bossa: estar e jantar."}]},
+  { id:"lavabos", nome:"Lavabos", tipo:"Residencial · Seleção", ano:2026, local:"Maceió, AL",
+    cores:["#B9B3AC","#3B3733"],
+    texto:"Pluralidade de materiais e texturas que exploram diferentes sensações táteis.",
+    fotos:[{img:"obras/lavabo-capa.jpg", video:"obras/lavabo.mp4", legenda:"Uma seleção de lavabos com pluralidade de materiais e texturas que exploram diferentes sensações táteis."}]}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+function phStyle(o, foto){
+  const img = foto && foto.img ? `--img:url('${foto.img}');` : "";
+  return `${img}--c1:${o.cores[0]};--c2:${o.cores[1]}`;
+}
+const phAttr = f => (f && f.img) ? "" : "data-empty";
+const vidTag = (f, loop) => f && f.video
+  ? `<video class="ph-v" src="${f.video}" poster="${f.img||""}" muted playsinline preload="metadata" ${loop?"autoplay loop":""}></video>` : "";
+const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+/* ---------- HERO slideshow ---------- */
+/* destaques do topo: [id da obra, índice da foto] */
+const heroList = [["trabalho-de-casa",0],["apto-bossa",0],["o-cozinhar",0],["o-costurar",0]]
+  .map(([id,k])=>{ const o=OBRAS.find(x=>x.id===id); return {...o, foto:o.fotos[k]}; });
+$("#heroSlides").innerHTML = heroList.map((o,i)=>
+  `<div class="slide${i?"":" on"}"><div class="ph" ${phAttr(o.foto)} style="${phStyle(o,o.foto)}">${vidTag(o.foto,true)}</div></div>`).join("");
+$("#heroBars").innerHTML = heroList.map((o,i)=>
+  `<button type="button" class="${i?"":"on"}" aria-label="Ver ${o.nome}"><i></i></button>`).join("");
+let hi = 0, heroTimer = 0;
+const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setHero(i){
+  const n = heroList.length; i = (i + n) % n;
+  const slides = document.querySelectorAll("#heroSlides .slide"), bars = document.querySelectorAll("#heroBars button");
+  slides[hi].classList.remove("on"); bars[hi].classList.remove("on");
+  hi = i; void bars[hi].offsetWidth;            // reinicia a animação da barrinha
+  slides[hi].classList.add("on"); bars[hi].classList.add("on");
+  const o = heroList[hi];
+  $("#heroCaption").innerHTML = `<b>${o.nome}</b>${o.tipo} · ${o.local}`;
+  clearTimeout(heroTimer);
+  if(autoplay) heroTimer = setTimeout(()=>setHero(hi+1), 6000);
+}
+setHero(0);
+$("#heroBars").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(b) setHero([...b.parentNode.children].indexOf(b));
+});
+$("#heroPrev").onclick = ()=>setHero(hi-1);
+$("#heroNext").onclick = ()=>setHero(hi+1);
+
+/* deslizar no topo (dedo ou mouse) */
+(function(){
+  const hero = $(".hero"); let x0=null, y0=0;
+  hero.addEventListener("pointerdown", e=>{
+    if(e.target.closest("button,a")) return;
+    x0 = e.clientX; y0 = e.clientY;
+  });
+  const end = e=>{
+    if(x0===null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setHero(hi + (dx < 0 ? 1 : -1));
+  };
+  hero.addEventListener("pointerup", end);
+  hero.addEventListener("pointercancel", ()=>{ x0=null; });
+  hero.addEventListener("dragstart", e=>e.preventDefault());
+})();
+
+/* ---------- Obras ---------- */
+$("#rail").innerHTML = OBRAS.map((o,i)=>`
+  <button class="card" data-open="${o.id}" type="button">
+    <div class="ph" ${phAttr(o.fotos[0])} style="${phStyle(o,o.fotos[0])}">
+      <span class="num">${pad(i+1)}</span><span class="open">${arrow}</span>
+    </div>
+    <h3>${o.nome}</h3><p>${o.tipo} · ${o.local}</p>
+  </button>`).join("");
+$("#index").innerHTML = OBRAS.map((o,i)=>`
+  <button class="row" data-open="${o.id}" type="button">
+    <span class="n">${pad(i+1)}</span>
+    <span><b>${o.nome}</b><small>${o.tipo} · ${o.local}</small></span>
+    <span class="y">${o.ano}</span>
+  </button>`).join("");
+
+/* carrossel de obras: setas, contador e arrastar com o mouse */
+(function(){
+  const rail = $("#rail"), cards = [...rail.children];
+  const step = ()=> cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth;
+  const current = ()=> Math.max(0, Math.min(cards.length-1, Math.round(rail.scrollLeft / step())));
+  let pending = null, pendTimer = 0;   // destino da animação em curso, para cliques rápidos somarem
+  const go = i => {
+    i = Math.max(0, Math.min(cards.length-1, i)); pending = i;
+    clearTimeout(pendTimer); pendTimer = setTimeout(()=>{ pending = null; }, 700);
+    rail.scrollTo({left: i * step(), behavior:"smooth"});
+  };
+  const base = ()=> pending ?? current();
+  function update(){
+    const i = current(), max = rail.scrollWidth - rail.clientWidth;
+    $("#obrasCount").textContent = `${pad(i+1)} / ${pad(cards.length)}`;
+    $("#railPrev").disabled = rail.scrollLeft <= 4;
+    $("#railNext").disabled = rail.scrollLeft >= max - 4;
+  }
+  $("#railPrev").onclick = ()=>go(base()-1);
+  $("#railNext").onclick = ()=>go(base()+1);
+  rail.addEventListener("scroll", ()=>requestAnimationFrame(update), {passive:true});
+  addEventListener("resize", update); update();
+
+  /* arrastar com o mouse (no toque, a rolagem nativa já resolve) */
+  let x0=null, s0=0, moved=false;
+  rail.addEventListener("pointerdown", e=>{
+    if(e.pointerType!=="mouse" || e.button!==0) return;
+    x0=e.clientX; s0=rail.scrollLeft; moved=false;
+  });
+  addEventListener("pointermove", e=>{
+    if(x0===null) return;
+    const dx = e.clientX - x0;
+    if(!moved && Math.abs(dx) > 6){ moved=true; rail.classList.add("dragging"); }
+    if(moved) rail.scrollLeft = s0 - dx;
+  });
+  addEventListener("pointerup", ()=>{
+    if(x0===null) return;
+    x0=null;
+    if(moved){
+      const target = Math.round(rail.scrollLeft / step());
+      rail.classList.remove("dragging");
+      go(target);
+    }
+  });
+  /* um arraste não abre a obra; só um clique de verdade */
+  rail.addEventListener("click", e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } }, true);
+  rail.addEventListener("dragstart", e=>e.preventDefault());
+})();
+
+/* ---------- Visualizador estilo stories ---------- */
+const V = {o:null, i:0, t:0, raf:0, dur:5200, paused:false};
+const viewer = $("#viewer");
+function openObra(id){
+  V.o = OBRAS.find(o=>o.id===id); if(!V.o) return;
+  $("#vBars").innerHTML = V.o.fotos.map(()=>"<i></i>").join("");
+  $("#vTitle").textContent = V.o.nome;
+  $("#vType").textContent = `${V.o.tipo} · ${V.o.ano}`;
+  $("#vName").textContent = V.o.nome;
+  $("#vMeta").innerHTML = [["Local",V.o.local],["Ano",V.o.ano],["Área",V.o.area],["Crédito",V.o.credito]]
+    .filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  viewer.classList.add("open"); document.body.style.overflow="hidden";
+  show(0);
+}
+function show(i){
+  V.i = i; V.t = performance.now();
+  const f = V.o.fotos[i];
+  $("#vStage").querySelectorAll(":scope > .ph").forEach(n=>n.remove());
+  const ph = document.createElement("div");
+  ph.className="ph"; ph.style.cssText = phStyle(V.o,f); if(!f.img) ph.setAttribute("data-empty","");
+  V.dur = 5200;
+  if(f.video){
+    ph.innerHTML = vidTag(f,false);
+    const v = ph.querySelector("video");
+    v.addEventListener("loadedmetadata", ()=>{ V.dur = v.duration*1000; V.t = performance.now(); });
+    v.play().catch(()=>{});
+    V.video = v;
+  } else V.video = null;
+  $("#vStage").prepend(ph);
+  $("#vCaption").textContent = f.legenda || V.o.texto;
+  $("#vCount").textContent = `${i+1} de ${V.o.fotos.length}`;
+  $("#vBars").querySelectorAll("i").forEach((b,k)=>b.style.setProperty("--p", k<i?1:0));
+  cancelAnimationFrame(V.raf); tick();
+}
+function tick(){
+  V.raf = requestAnimationFrame(now=>{
+    if(V.paused){ V.t += 16; return tick(); }
+    const p = Math.min((now - V.t)/V.dur,1);
+    const bar = $("#vBars").children[V.i]; if(bar) bar.style.setProperty("--p",p);
+    p>=1 ? next() : tick();
+  });
+}
+function next(){ V.i < V.o.fotos.length-1 ? show(V.i+1) : close(); }
+function prev(){ show(Math.max(V.i-1,0)); }
+function close(){ cancelAnimationFrame(V.raf); if(V.video) V.video.pause(); viewer.classList.remove("open"); document.body.style.overflow=""; }
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-open]"); if(t) openObra(t.dataset.open);
+});
+$("#vNext").onclick = next; $("#vPrev").onclick = prev; $("#vClose").onclick = close;
+document.addEventListener("keydown", e=>{
+  if(!viewer.classList.contains("open")) return;
+  if(e.key==="Escape") close(); if(e.key==="ArrowRight") next(); if(e.key==="ArrowLeft") prev();
+});
+/* segurar = pausar, arrastar pra baixo = fechar */
+let y0=null;
+viewer.addEventListener("pointerdown", e=>{ V.paused=true; if(V.video) V.video.pause(); y0=e.clientY; });
+viewer.addEventListener("pointerup", e=>{ V.paused=false; if(V.video) V.video.play().catch(()=>{}); if(y0!==null && e.clientY-y0>90) close(); y0=null; });
+
+/* ---------- Revelação no scroll + contadores ---------- */
+const io = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  en.target.classList.add("in");
+  en.target.querySelectorAll("[data-count]").forEach(el=>{
+    const end=+el.dataset.count, suf=el.dataset.suffix||"", t0=performance.now();
+    (function step(n){ const p=Math.min((n-t0)/1400,1), e=1-Math.pow(1-p,3);
+      el.textContent = Math.round(end*e)+suf; if(p<1) requestAnimationFrame(step); })(t0);
+  });
+  io.unobserve(en.target);
+}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
