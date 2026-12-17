@@ -3,13 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Estúdio SÃO · arquitetura</title>
-<meta name="description" content="Estúdio SÃO — arquitetura plural, contemporânea e inteligente. Maceió, Brasil. Obras entregues, mostras e imprensa.">
+<title>Estúdio SÃO | Arquitetura · Maceió</title>
+<meta name="description" content="Estúdio SÃO: arquitetura plural, contemporânea e inteligente em Maceió. Conheça as obras entregues, o ambiente Trabalho de Casa na Casacor PE 2026 e o estúdio.">
+<link rel="canonical" href="https://estudiosao.vercel.app/">
 <meta name="theme-color" content="#14110F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Estúdio SÃO">
+<meta property="og:url" content="https://estudiosao.vercel.app/">
+<meta property="og:title" content="Estúdio SÃO | Arquitetura · Maceió">
+<meta property="og:description" content="Arquitetura plural, contemporânea e inteligente. Obras entregues, Casacor PE 2026 e imprensa.">
+<meta property="og:image" content="https://estudiosao.vercel.app/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Estúdio SÃO: ambiente Trabalho de Casa na Casacor PE 2026">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estúdio SÃO | Arquitetura · Maceió">
+<meta name="twitter:description" content="Arquitetura plural, contemporânea e inteligente. Obras entregues, Casacor PE 2026 e imprensa.">
+<meta name="twitter:image" content="https://estudiosao.vercel.app/og.jpg">
+<meta name="twitter:image:alt" content="Estúdio SÃO: ambiente Trabalho de Casa na Casacor PE 2026">
+
+<!-- Ícones -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Recursos críticos: imagem principal (LCP) e fontes locais -->
+<link rel="preload" as="image" href="obras/casa-2-960.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/bricolage.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/inter-tight.woff2" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;
+    src:url(fonts/bricolage.woff2) format("woff2")}
+  @font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;
+    src:url(fonts/inter-tight.woff2) format("woff2")}
+  @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+    src:url(fonts/instrument-serif.woff2) format("woff2")}
+  @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;
+    src:url(fonts/instrument-serif-italic.woff2) format("woff2")}
   :root{
     --ink:#14110F;
     --ink-2:#1E1A17;
@@ -384,7 +422,9 @@
 <script>
 /* ============================================================
    CONTEÚDO — edite aqui.
-   Coloque as fotos na pasta /obras e preencha "img".
+   Cada foto existe em dois tamanhos WebP na pasta /obras:
+     nome-960.webp (tela cheia) e nome-560.webp (cards).
+   Em "img" vai só o nome-base, ex.: "obras/casa-2".
    Sem foto, a página mostra um placeholder nas cores da obra.
    ============================================================ */
 const OBRAS = [
@@ -392,47 +432,49 @@ const OBRAS = [
     cores:["#C48771","#4A3A2C"],
     texto:"Nosso ambiente na Casacor Pernambuco 2026: a casa como lugar de ofício.",
     fotos:[
-      {img:"obras/casa-2.jpg", legenda:"Uma casa organizada em torno dos ofícios do dia a dia."},
-      {img:"obras/curadoria-capa.jpg", video:"obras/curadoria.mp4", legenda:"Uma curadoria que reúne nomes importantes do mobiliário brasileiro, peças de diferentes épocas e desenhos exclusivos do São."},
-      {img:"obras/casa-3.jpg", legenda:"Estante curva em madeira, do piso ao teto."}
+      {img:"obras/casa-2", legenda:"Uma casa organizada em torno dos ofícios do dia a dia."},
+      {img:"obras/curadoria-capa", video:"obras/curadoria.mp4", legenda:"Uma curadoria que reúne nomes importantes do mobiliário brasileiro, peças de diferentes épocas e desenhos exclusivos do São."},
+      {img:"obras/casa-3", legenda:"Estante curva em madeira, do piso ao teto."}
     ]},
   { id:"o-costurar", nome:"O Costurar", tipo:"Trabalho de Casa · Casacor PE", ano:2026, local:"Recife, PE", credito:"Foto: @walter_dias_",
     cores:["#B98A5C","#3A2A1D"],
     texto:"Moldes de papel, linhas e a máquina de costura como memória da casa.",
     fotos:[
-      {img:"obras/costurar-1.jpg", legenda:"Painel de moldes em papel sobre a bancada iluminada."},
-      {img:"obras/costurar-3.jpg", legenda:"A mesa de trabalho no centro do ambiente."},
-      {img:"obras/costurar-2.jpg", legenda:"Novelos, carretéis e utensílios de ofício."}
+      {img:"obras/costurar-1", legenda:"Painel de moldes em papel sobre a bancada iluminada."},
+      {img:"obras/costurar-3", legenda:"A mesa de trabalho no centro do ambiente."},
+      {img:"obras/costurar-2", legenda:"Novelos, carretéis e utensílios de ofício."}
     ]},
   { id:"o-cozinhar", nome:"O Cozinhar", tipo:"Trabalho de Casa · Casacor PE", ano:2026, local:"Recife, PE", credito:"Foto: @walter_dias_",
     cores:["#6F5440","#16120F"],
     texto:"Ripado escuro, bancada contínua e luz linear embutida.",
     fotos:[
-      {img:"obras/cozinhar-1.jpg", legenda:"Bancada contínua e prateleira com luz linear."},
-      {img:"obras/cozinhar-2.jpg", legenda:"Cerâmicas, tábuas e flores secas compõem a cena."},
-      {img:"obras/cozinhar-3.jpg", legenda:"Marcenaria em madeira com puxadores embutidos."},
-      {img:"obras/cozinhar-4.jpg", legenda:"A cozinha se abre para a estante da biblioteca."}
+      {img:"obras/cozinhar-1", legenda:"Bancada contínua e prateleira com luz linear."},
+      {img:"obras/cozinhar-2", legenda:"Cerâmicas, tábuas e flores secas compõem a cena."},
+      {img:"obras/cozinhar-3", legenda:"Marcenaria em madeira com puxadores embutidos."},
+      {img:"obras/cozinhar-4", legenda:"A cozinha se abre para a estante da biblioteca."}
     ]},
   { id:"apto-bossa", nome:"Apto Bossa", tipo:"Residencial · Estar e jantar", ano:2026, local:"Maceió, AL",
     cores:["#A9774F","#2E2119"],
     texto:"Estar e jantar em madeira, cerâmica e luz baixa.",
-    fotos:[{img:"obras/jantar-capa.jpg", video:"obras/jantar.mp4", legenda:"Apto Bossa: estar e jantar."}]},
+    fotos:[{img:"obras/jantar-capa", video:"obras/jantar.mp4", legenda:"Apto Bossa: estar e jantar."}]},
   { id:"lavabos", nome:"Lavabos", tipo:"Residencial · Seleção", ano:2026, local:"Maceió, AL",
     cores:["#B9B3AC","#3B3733"],
     texto:"Pluralidade de materiais e texturas que exploram diferentes sensações táteis.",
-    fotos:[{img:"obras/lavabo-capa.jpg", video:"obras/lavabo.mp4", legenda:"Uma seleção de lavabos com pluralidade de materiais e texturas que exploram diferentes sensações táteis."}]}
+    fotos:[{img:"obras/lavabo-capa", video:"obras/lavabo.mp4", legenda:"Uma seleção de lavabos com pluralidade de materiais e texturas que exploram diferentes sensações táteis."}]}
 ];
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,"0");
-function phStyle(o, foto){
-  const img = foto && foto.img ? `--img:url('${foto.img}');` : "";
+const pic = (base, w) => `${base}-${w}.webp`;
+function phStyle(o, foto, w = 960){
+  const img = foto && foto.img ? `--img:url('${pic(foto.img, w)}');` : "";
   return `${img}--c1:${o.cores[0]};--c2:${o.cores[1]}`;
 }
 const phAttr = f => (f && f.img) ? "" : "data-empty";
+/* vídeos não baixam nada até serem tocados (preload="none") */
 const vidTag = (f, loop) => f && f.video
-  ? `<video class="ph-v" src="${f.video}" poster="${f.img||""}" muted playsinline preload="metadata" ${loop?"autoplay loop":""}></video>` : "";
+  ? `<video class="ph-v" src="${f.video}" poster="${f.img ? pic(f.img,960) : ""}" muted playsinline preload="none" ${loop?"loop":""}></video>` : "";
 const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 /* ---------- HERO slideshow ---------- */
@@ -448,9 +490,15 @@ const autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setHero(i){
   const n = heroList.length; i = (i + n) % n;
   const slides = document.querySelectorAll("#heroSlides .slide"), bars = document.querySelectorAll("#heroBars button");
+  const same = i === hi;
   slides[hi].classList.remove("on"); bars[hi].classList.remove("on");
-  hi = i; void bars[hi].offsetWidth;            // reinicia a animação da barrinha
-  slides[hi].classList.add("on"); bars[hi].classList.add("on");
+  const oldVid = slides[hi].querySelector("video"); if(oldVid && !same) oldVid.pause();
+  hi = i;
+  slides[hi].classList.add("on");
+  /* reinicia a barrinha no próximo quadro, sem forçar layout */
+  if(same) requestAnimationFrame(()=>requestAnimationFrame(()=>bars[hi].classList.add("on")));
+  else bars[hi].classList.add("on");
+  const vid = slides[hi].querySelector("video"); if(vid) vid.play().catch(()=>{});
   const o = heroList[hi];
   $("#heroCaption").innerHTML = `<b>${o.nome}</b>${o.tipo} · ${o.local}`;
   clearTimeout(heroTimer);
@@ -483,7 +531,7 @@ $("#heroNext").onclick = ()=>setHero(hi+1);
 /* ---------- Obras ---------- */
 $("#rail").innerHTML = OBRAS.map((o,i)=>`
   <button class="card" data-open="${o.id}" type="button">
-    <div class="ph" ${phAttr(o.fotos[0])} style="${phStyle(o,o.fotos[0])}">
+    <div class="ph" ${phAttr(o.fotos[0])} style="${phStyle(o,o.fotos[0],560)}">
       <span class="num">${pad(i+1)}</span><span class="open">${arrow}</span>
     </div>
     <h3>${o.nome}</h3><p>${o.tipo} · ${o.local}</p>
@@ -498,8 +546,14 @@ $("#index").innerHTML = OBRAS.map((o,i)=>`
 /* carrossel de obras: setas, contador e arrastar com o mouse */
 (function(){
   const rail = $("#rail"), cards = [...rail.children];
-  const step = ()=> cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth;
-  const current = ()=> Math.max(0, Math.min(cards.length-1, Math.round(rail.scrollLeft / step())));
+  /* medidas guardadas em cache: lidas só no primeiro quadro e no resize, nunca durante a rolagem */
+  let stepPx = 1, maxPx = 0;
+  function measure(){
+    stepPx = (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth) || 1;
+    maxPx = rail.scrollWidth - rail.clientWidth;
+  }
+  const step = ()=> stepPx;
+  const current = ()=> Math.max(0, Math.min(cards.length-1, Math.round(rail.scrollLeft / stepPx)));
   let pending = null, pendTimer = 0;   // destino da animação em curso, para cliques rápidos somarem
   const go = i => {
     i = Math.max(0, Math.min(cards.length-1, i)); pending = i;
@@ -508,15 +562,21 @@ $("#index").innerHTML = OBRAS.map((o,i)=>`
   };
   const base = ()=> pending ?? current();
   function update(){
-    const i = current(), max = rail.scrollWidth - rail.clientWidth;
+    const sl = rail.scrollLeft, i = current();
     $("#obrasCount").textContent = `${pad(i+1)} / ${pad(cards.length)}`;
-    $("#railPrev").disabled = rail.scrollLeft <= 4;
-    $("#railNext").disabled = rail.scrollLeft >= max - 4;
+    $("#railPrev").disabled = sl <= 4;
+    $("#railNext").disabled = sl >= maxPx - 4;
   }
   $("#railPrev").onclick = ()=>go(base()-1);
   $("#railNext").onclick = ()=>go(base()+1);
-  rail.addEventListener("scroll", ()=>requestAnimationFrame(update), {passive:true});
-  addEventListener("resize", update); update();
+  let ticking = false;
+  rail.addEventListener("scroll", ()=>{
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(()=>{ ticking = false; update(); });
+  }, {passive:true});
+  addEventListener("resize", ()=>requestAnimationFrame(()=>{ measure(); update(); }));
+  $("#obrasCount").textContent = `01 / ${pad(cards.length)}`;
+  requestAnimationFrame(()=>{ measure(); update(); });
 
   /* arrastar com o mouse (no toque, a rolagem nativa já resolve) */
   let x0=null, s0=0, moved=false;
